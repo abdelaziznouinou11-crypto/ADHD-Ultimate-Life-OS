@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ADHD Ultimate Life OS — Notion Template Preview</title>
+<style>
+:root{
+  --bg:#FFFFFF;--bg-soft:#F7F6F3;--bg-hover:#F1F1EF;
+  --text:#37352F;--text-light:#787774;--text-lighter:#9B9A97;
+  --border:#E9E9E7;
+  --green:#4D7C5C;--green-bg:#EDF3ED;--green-soft:#DBEDDB;
+  --orange:#C4732B;--orange-bg:#FAEBDD;--orange-soft:#FADEC9;
+  --blue:#487CA5;--blue-bg:#DDEBF1;--blue-soft:#D3E5EF;
+  --pink:#C14C8A;--pink-bg:#F9E5EF;--pink-soft:#F5E0E9;
+  --yellow:#C29243;--yellow-bg:#FBF3DB;--yellow-soft:#FDECC8;
+  --purple:#8A67AB;--purple-bg:#EAE4F2;--purple-soft:#E8DEEE;
+  --red:#C4554D;--red-bg:#FDEBEC;--red-soft:#FFE2DD;
+  --gray-bg:#EBECED;--gray-soft:#E3E2E0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased}
+.notion-page{max-width:900px;margin:0 auto;padding:0 96px 96px}
+.cover{height:240px;background:linear-gradient(135deg,#FF6B9D 0%,#C44BC4 25%,#6B5FBA 50%,#4A8BD9 75%,#43C7D9 100%);position:relative;overflow:hidden}
+.cover::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 15% 30%,rgba(255,255,255,.2) 0%,transparent 50%),radial-gradient(circle at 85% 70%,rgba(255,255,255,.1) 0%,transparent 50%)}
+.page-icon{font-size:78px;margin:-52px 0 0 96px;line-height:1;position:relative;z-index:2}
+.page-title{font-size:40px;font-weight:700;margin:12px 0 4px;letter-spacing:-.018em}
+.page-subtitle{color:var(--text-light);font-size:14px;margin-bottom:32px;font-style:italic}
+h2.section-title{font-size:24px;font-weight:700;margin:36px 0 8px;letter-spacing:-.01em}
+h3.sub-title{font-size:18px;font-weight:600;margin:24px 0 6px;letter-spacing:-.005em}
+p{margin:4px 0;font-size:16px}
+.callout{display:flex;gap:12px;background:var(--bg-soft);border-radius:4px;padding:16px;margin:12px 0;align-items:flex-start}
+.callout-icon{font-size:20px;line-height:1.4}
+.callout-text{font-size:14px;line-height:1.5}
+.callout.green{background:var(--green-bg)}.callout.orange{background:var(--orange-bg)}
+.callout.blue{background:var(--blue-bg)}.callout.yellow{background:var(--yellow-bg)}
+.callout.pink{background:var(--pink-bg)}.callout.purple{background:var(--purple-bg)}
+.callout.red{background:var(--red-bg)}
+.columns{display:grid;gap:16px;margin:16px 0}
+.columns.cols-2{grid-template-columns:1fr 1fr}
+.columns.cols-3{grid-template-columns:1fr 1fr 1fr}
+.columns.cols-4{grid-template-columns:repeat(4,1fr)}
+.stat-card{padding:14px;background:var(--bg-soft);border-radius:8px;border:1px solid var(--border)}
+.stat-card.green{background:var(--green-bg)}.stat-card.orange{background:var(--orange-bg)}
+.stat-card.blue{background:var(--blue-bg)}.stat-card.purple{background:var(--purple-bg)}
+.stat-card.pink{background:var(--pink-bg)}.stat-card.yellow{background:var(--yellow-bg)}
+.stat-label{font-size:11px;text-transform:uppercase;color:var(--text-light);font-weight:600;letter-spacing:.04em;margin-bottom:4px}
+.stat-value{font-size:26px;font-weight:700;line-height:1.2}
+.stat-detail{font-size:12px;color:var(--text-light);margin-top:4px}
+.database{margin:12px 0;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.db-toolbar{display:flex;gap:4px;padding:8px;font-size:13px;color:var(--text-light);align-items:center;border-bottom:1px solid var(--border);background:var(--bg-soft);flex-wrap:wrap}
+.db-tab{padding:4px 10px;border-radius:4px;cursor:pointer;font-size:13px}
+.db-tab.active{background:var(--bg);color:var(--text);font-weight:500;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{text-align:left;padding:8px 10px;color:var(--text-light);font-weight:500;font-size:12px;border-bottom:1px solid var(--border);background:var(--bg)}
+tbody td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-hover)}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500;line-height:18px}
+.tag.green{background:var(--green-soft);color:#2A6A3F}
+.tag.orange{background:var(--orange-soft);color:#8A4B1F}
+.tag.blue{background:var(--blue-soft);color:#2C5F87}
+.tag.pink{background:var(--pink-soft);color:#8A2D5A}
+.tag.yellow{background:var(--yellow-soft);color:#8A6614}
+.tag.purple{background:var(--purple-soft);color:#5C3F7A}
+.tag.red{background:var(--red-soft);color:#8A2A22}
+.tag.gray{background:var(--gray-bg);color:var(--text-light)}
+.status{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
+.status::before{content:'';width:6px;height:6px;border-radius:50%}
+.status.todo{background:var(--gray-bg);color:var(--text-light)}.status.todo::before{background:var(--text-lighter)}
+.status.progress{background:var(--blue-soft);color:#2C5F87}.status.progress::before{background:var(--blue)}
+.status.done{background:var(--green-soft);color:#2A6A3F}.status.done::before{background:var(--green)}
+.status.stuck{background:var(--red-soft);color:#8A2A22}.status.stuck::before{background:var(--red)}
+.checkbox{width:16px;height:16px;border:1.5px solid var(--text-lighter);border-radius:3px;display:inline-block;vertical-align:middle;position:relative}
+.checkbox.checked{background:var(--green);border-color:var(--green)}
+.checkbox.checked::after{content:'✓';color:#fff;font-size:12px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-weight:700}
+.progress{width:100%;height:8px;background:var(--bg-hover);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);border-radius:4px}
+.progress-fill.orange{background:var(--orange)}.progress-fill.blue{background:var(--blue)}
+.progress-fill.purple{background:var(--purple)}.progress-fill.pink{background:var(--pink)}
+.page-card{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-soft);border-radius:8px;border:1px solid var(--border)}
+.page-card-icon{font-size:24px;flex-shrink:0}
+.page-card-title{font-weight:600;font-size:14px;margin-bottom:2px}
+.page-card-desc{font-size:12px;color:var(--text-light)}
+.habit-grid{display:grid;grid-template-columns:200px repeat(7,1fr);gap:4px;margin:12px 0;font-size:12px}
+.habit-grid>div{padding:8px;background:var(--bg-soft);border-radius:4px;text-align:center}
+.habit-grid .habit-name{text-align:left;font-weight:500;background:transparent}
+.habit-grid .day-header{color:var(--text-light);font-size:11px;font-weight:500;background:transparent;padding:4px}
+.habit-cell.done{background:var(--green)!important;color:#fff}
+.habit-cell.miss{background:var(--gray-bg)!important}
+.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
+.quote{border-left:3px solid var(--purple);padding-left:14px;margin:14px 0;font-size:17px;font-weight:500;line-height:1.4;font-style:italic}
+ul,ol{margin:6px 0 6px 24px}
+li{margin:3px 0;font-size:14px}
+strong{font-weight:700;color:var(--text)}
+.hero{background:linear-gradient(135deg,#FFE5F0 0%,#E5E5FF 50%,#E0F4FF 100%);padding:28px;border-radius:12px;margin:16px 0 24px;border:1px solid var(--border)}
+.emoji-circle{width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;background:var(--pink-bg)}
+.energy-meter{display:flex;gap:3px;margin-top:6px}
+.energy-bar{width:10px;height:20px;background:var(--bg-hover);border-radius:2px}
+.energy-bar.filled{background:var(--orange)}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
+.gallery-card{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.gallery-cover{height:80px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.gallery-cover.pink{background:linear-gradient(135deg,#F9E5EF,#F5E0E9)}
+.gallery-cover.purple{background:linear-gradient(135deg,#EAE4F2,#E8DEEE)}
+.gallery-cover.blue{background:linear-gradient(135deg,#DDEBF1,#D3E5EF)}
+.gallery-cover.green{background:linear-gradient(135deg,#EDF3ED,#DBEDDB)}
+.gallery-cover.orange{background:linear-gradient(135deg,#FAEBDD,#FADEC9)}
+.gallery-cover.yellow{background:linear-gradient(135deg,#FBF3DB,#FDECC8)}
+.gallery-info{padding:12px}
+.gallery-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.gallery-meta{font-size:12px;color:var(--text-light)}
+.crisis-box{background:linear-gradient(135deg,#FDEBEC 0%,#FAEBDD 100%);border:2px solid var(--red-soft);border-radius:12px;padding:20px;margin:16px 0}
+.day-section{background:var(--bg-soft);border-radius:8px;padding:16px;margin:8px 0}
+.day-time{font-size:12px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.preview-banner{background:linear-gradient(90deg,#6B5FBA,#C44BC4);color:#fff;text-align:center;padding:10px;font-size:13px;font-weight:600}
+.watermark{position:fixed;bottom:16px;right:16px;background:var(--text);color:#fff;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:600;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media print{body{background:#fff}.watermark,.preview-banner{display:none}}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">✨ ADHD ULTIMATE LIFE OS — Notion Template Visual Preview ✨</div>
+
+<div class="cover"></div>
+<div class="notion-page">
+
+<div class="page-icon" style="margin-left:0;">🧠</div>
+<h1 class="page-title">ADHD Ultimate Life OS</h1>
+<p class="page-subtitle">Your dopamine-friendly command center for thriving with ADHD ✨</p>
+
+<div class="hero">
+  <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;">
+    <div class="emoji-circle">💜</div>
+    <div>
+      <div style="font-size:18px;font-weight:700;">Hey, you showed up. That's already a win.</div>
+      <div style="font-size:13px;color:var(--text-light);margin-top:2px;">This space was built FOR ADHD brains, not against them. No guilt. No overwhelm. Just systems that work.</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+    <span class="tag pink">🧠 Built for ADHD</span>
+    <span class="tag purple">⚡ Dopamine-driven</span>
+    <span class="tag blue">🎯 Low-overwhelm</span>
+    <span class="tag green">💚 Self-compassion</span>
+    <span class="tag yellow">✨ Gamified</span>
+  </div>
+</div>
+
+<h2 class="section-title">📍 Today at a Glance</h2>
+<div class="columns cols-4">
+  <div class="stat-card pink">
+    <div class="stat-label">⚡ ENERGY</div>
+    <div class="stat-value">7/10</div>
+    <div class="energy-meter">
+      <div class="energy-bar filled"></div><div class="energy-bar filled"></div><div class="energy-bar filled"></div>
+      <div class="energy-bar filled"></div><div class="energy-bar filled"></div><div class="energy-bar filled"></div>
+      <div class="energy-bar filled"></div><div class="energy-bar"></div><div class="energy-bar"></div><div class="energy-bar"></div>
+    </div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-label">😊 MOOD</div>
+    <div class="stat-value">Focused</div>
+    <div class="stat-detail">3-day streak ✨</div>
+  </div>
+  <div class="stat-card blue">
+    <div class="stat-label">💊 MEDS</div>
+    <div class="stat-value">✓ Taken</div>
+    <div class="stat-detail">8:14 AM</div>
+  </div>
+  <div class="stat-card orange">
+    <div class="stat-label">🔥 STREAK</div>
+    <div class="stat-value">12 days</div>
+    <div class="stat-detail">Keep going!</div>
+  </div>
+</div>
+
+<h3 class="sub-title">🎯 Today's Top 3 (and ONLY 3)</h3>
+<div class="callout yellow">
+  <div class="callout-icon">⚠️</div>
+  <div class="callout-text"><strong>ADHD rule:</strong> 3 tasks max. If you finish them, that's a win. Anything else is a bonus. Overwhelm = paralysis. Less is actually more.</div>
+</div>
+<div class="database">
+  <table>
+    <thead><tr><th style="width:30px;"></th><th>Task</th><th>Energy</th><th>Time</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td><span class="checkbox checked"></span></td><td><strong>Send the project email</strong></td><td><span class="tag yellow">🟡 Medium</span></td><td><span class="tag gray">15 min</span></td><td style="color:var(--text-light);">Unblocks teammate</td></tr>
+      <tr><td><span class="checkbox"></span></td><td><strong>30-min walk outside</strong></td><td><span class="tag green">🟢 Low</span></td><td><span class="tag gray">30 min</span></td><td style="color:var(--text-light);">Brain needs movement</td></tr>
+      <tr><td><span class="checkbox"></span></td><td><strong>Pay phone bill (THE FROG 🐸)</strong></td><td><span class="tag red">🔴 High</span></td><td><span class="tag gray">10 min</span></td><td style="color:var(--text-light);">Avoiding it = expensive</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="section-title">🗺️ Your Life OS</h2>
+<p style="color:var(--text-light);font-size:14px;margin-bottom:16px;">Click any module below. Don't try to use them all at once. Pick ONE and go.</p>
+<div class="columns cols-3">
+  <div class="page-card"><div class="page-card-icon">🧠</div><div><div class="page-card-title">Brain Dump</div><div class="page-card-desc">Empty the noise</div></div></div>
+  <div class="page-card"><div class="page-card-icon">⚡</div><div><div class="page-card-title">Dopamine Menu</div><div class="page-card-desc">Reward your brain</div></div></div>
+  <div class="page-card"><div class="page-card-icon">📋</div><div><div class="page-card-title">Task Hub</div><div class="page-card-desc">Sorted by energy</div></div></div>
+  <div class="page-card"><div class="page-card-icon">🌅</div><div><div class="page-card-title">Routines</div><div class="page-card-desc">Morning · Evening</div></div></div>
+  <div class="page-card"><div class="page-card-icon">📊</div><div><div class="page-card-title">Habit Tracker</div><div class="page-card-desc">Streaks + rewards</div></div></div>
+  <div class="page-card"><div class="page-card-icon">🎯</div><div><div class="page-card-title">Goals</div><div class="page-card-desc">Quarterly + yearly</div></div></div>
+  <div class="page-card"><div class="page-card-icon">💪</div><div><div class="page-card-title">Body Care</div><div class="page-card-desc">Meds · Sleep · Water</div></div></div>
+  <div class="page-card"><div class="page-card-icon">🔥</div><div><div class="page-card-title">Hyperfocus Hub</div><div class="page-card-desc">Current obsessions</div></div></div>
+  <div class="page-card"><div class="page-card-icon">💸</div><div><div class="page-card-title">Finance Tracker</div><div class="page-card-desc">Bills · Budget · Debt</div></div></div>
+  <div class="page-card"><div class="page-card-icon">📚</div><div><div class="page-card-title">Projects</div><div class="page-card-desc">Open loops</div></div></div>
+  <div class="page-card"><div class="page-card-icon">🌱</div><div><div class="page-card-title">Wins Log</div><div class="page-card-desc">Self-compassion</div></div></div>
+  <div class="page-card"><div class="page-card-icon">🚨</div><div><div class="page-card-title">Crisis Toolkit</div><div class="page-card-desc">When things get hard</div></div></div>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">🧠 Brain Dump Zone</h2>
+<p class="page-subtitle">Get it out of your head. Sort it later. No rules.</p>
+<div class="callout purple">
+  <div class="callout-icon">💡</div>
+  <div class="callout-text">Type fast. Don't edit. Don't categorize yet. The goal is to <strong>empty the mental tabs</strong> running in the background. You'll process this later in 5 minutes max.</div>
+</div>
+<div class="database">
+  <div class="db-toolbar">
+    <div class="db-tab active">📥 Inbox</div>
+    <div class="db-tab">⚡ Quick Tasks</div>
+    <div class="db-tab">💭 Ideas</div>
+    <div class="db-tab">📅 Schedule it</div>
+    <div class="db-tab">🗑️ Not now</div>
+  </div>
+  <table>
+    <thead><tr><th>Thought</th><th>Type</th><th>Captured</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Email Sarah back about Friday</td><td><span class="tag blue">📧 Communication</span></td><td style="color:var(--text-light);font-size:13px;">2h ago</td><td><span class="status progress">Quick task</span></td></tr>
+      <tr><td>Why do dolphins sleep with one eye open?</td><td><span class="tag pink">🌀 Random thought</span></td><td style="color:var(--text-light);font-size:13px;">3h ago</td><td><span class="status todo">Curiosity</span></td></tr>
+      <tr><td>That podcast idea about productivity myths</td><td><span class="tag purple">💡 Idea</span></td><td style="color:var(--text-light);font-size:13px;">Today</td><td><span class="status todo">Park it</span></td></tr>
+      <tr><td>Need to renew passport before summer</td><td><span class="tag red">⏰ Deadline</span></td><td style="color:var(--text-light);font-size:13px;">Today</td><td><span class="status progress">Schedule it</span></td></tr>
+      <tr><td>Cabinet under sink is a disaster</td><td><span class="tag yellow">🏠 Home</span></td><td style="color:var(--text-light);font-size:13px;">Yesterday</td><td><span class="status todo">Someday</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">⚡ Dopamine Menu</h2>
+<p class="page-subtitle">When your brain needs a reward. Choose by time available.</p>
+<div class="callout pink">
+  <div class="callout-icon">🍭</div>
+  <div class="callout-text">Your brain literally chases dopamine. Instead of doom-scrolling, pre-plan <strong>healthy hits</strong> sorted by time. When the urge hits, you have a menu — not just willpower.</div>
+</div>
+<div class="columns cols-3">
+  <div class="stat-card green">
+    <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px;">⏱️ 5 MINUTES OR LESS</div>
+    <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;">
+      <li>Step outside, feel the sun</li>
+      <li>Cold water on face</li>
+      <li>Favorite song (loud)</li>
+      <li>Stretch + 10 jumping jacks</li>
+      <li>Text someone you love</li>
+      <li>Pet the cat / hug the dog</li>
+    </ul>
+  </div>
+  <div class="stat-card yellow">
+    <div style="font-size:13px;font-weight:700;color:var(--yellow);margin-bottom:8px;">⏱️ 15 MINUTES</div>
+    <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;">
+      <li>Walk around the block</li>
+      <li>Quick tidy (one zone)</li>
+      <li>Make a real coffee</li>
+      <li>Doodle / sketch</li>
+      <li>Dance to 3 songs</li>
+      <li>Voice note a friend</li>
+    </ul>
+  </div>
+  <div class="stat-card purple">
+    <div style="font-size:13px;font-weight:700;color:var(--purple);margin-bottom:8px;">⏱️ 30+ MINUTES</div>
+    <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;">
+      <li>Hot bath + audiobook</li>
+      <li>Nature walk (no phone)</li>
+      <li>Cook something new</li>
+      <li>Workout class</li>
+      <li>Coffee shop work session</li>
+      <li>Body double on Zoom</li>
+    </ul>
+  </div>
+</div>
+
+<h3 class="sub-title">🚫 Cheap Dopamine Detox List</h3>
+<p style="color:var(--text-light);font-size:13px;">When you catch yourself reaching for these, swap to a menu item above.</p>
+<div class="database">
+  <table>
+    <thead><tr><th>Trap</th><th>Why it hurts</th><th>Better swap</th></tr></thead>
+    <tbody>
+      <tr><td>📱 Doom-scrolling Instagram</td><td style="color:var(--text-light);font-size:13px;">Steals 45 min, leaves you flat</td><td><span class="tag green">5-min walk outside</span></td></tr>
+      <tr><td>🍭 Sugar binge</td><td style="color:var(--text-light);font-size:13px;">Spike + crash = worse focus</td><td><span class="tag green">Protein + water</span></td></tr>
+      <tr><td>📺 YouTube rabbit hole</td><td style="color:var(--text-light);font-size:13px;">2 hours gone, no memory</td><td><span class="tag green">One podcast walk</span></td></tr>
+      <tr><td>🛒 Online shopping</td><td style="color:var(--text-light);font-size:13px;">Quick hit, slow regret</td><td><span class="tag green">Wishlist + 48h wait</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">📋 Task Hub</h2>
+<p class="page-subtitle">Sort tasks by energy required, not by importance. Match the task to your brain.</p>
+<div class="database">
+  <div class="db-toolbar">
+    <div class="db-tab active">⚡ By Energy</div>
+    <div class="db-tab">🧊 Eisenhower</div>
+    <div class="db-tab">📅 Today</div>
+    <div class="db-tab">🐸 Frogs</div>
+    <div class="db-tab">✨ Quick Wins</div>
+    <div class="db-tab">📦 Backlog</div>
+  </div>
+  <table>
+    <thead><tr><th style="width:30px;"></th><th>Task</th><th>Energy</th><th>Project</th><th>Due</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><span class="checkbox"></span></td><td><strong>🐸 Pay phone bill</strong></td><td><span class="tag red">🔴 High</span></td><td><span class="tag gray">Admin</span></td><td style="color:var(--red);">Today</td><td><span class="status stuck">Avoiding</span></td></tr>
+      <tr><td><span class="checkbox"></span></td><td>Draft Q2 proposal</td><td><span class="tag red">🔴 High</span></td><td><span class="tag blue">Work</span></td><td>Friday</td><td><span class="status progress">In progress</span></td></tr>
+      <tr><td><span class="checkbox"></span></td><td>Reply to mom's text</td><td><span class="tag green">🟢 Low</span></td><td><span class="tag pink">Personal</span></td><td>—</td><td><span class="status todo">Quick win</span></td></tr>
+      <tr><td><span class="checkbox checked"></span></td><td>Take out trash</td><td><span class="tag green">🟢 Low</span></td><td><span class="tag yellow">Home</span></td><td>—</td><td><span class="status done">Done</span></td></tr>
+      <tr><td><span class="checkbox"></span></td><td>Schedule dentist appt</td><td><span class="tag yellow">🟡 Medium</span></td><td><span class="tag green">Health</span></td><td>This week</td><td><span class="status todo">Today</span></td></tr>
+      <tr><td><span class="checkbox"></span></td><td>Read chapter 3</td><td><span class="tag yellow">🟡 Medium</span></td><td><span class="tag purple">Learning</span></td><td>Sunday</td><td><span class="status todo">Tomorrow</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="sub-title">🐸 Eat the Frog (One per day, max)</h3>
+<div class="callout green">
+  <div class="callout-icon">🐸</div>
+  <div class="callout-text">Pick the ONE task you've been avoiding most. Do it first, before checking phone or email. The day gets easier from there. <strong>You don't need motivation. You need 90 seconds of starting.</strong></div>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">🌅 Routines That Actually Work</h2>
+<p class="page-subtitle">Not aesthetic morning routines. Real ones. With backup plans for hard days.</p>
+
+<h3 class="sub-title">🌞 Morning (Easy Mode)</h3>
+<div class="day-section">
+  <div class="day-time">⏰ 7:00 — 9:00</div>
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox checked"></span><span><strong>Take meds</strong> <span style="color:var(--text-light);font-size:13px;">— before phone, ALWAYS</span></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox checked"></span><span><strong>Glass of water</strong> <span style="color:var(--text-light);font-size:13px;">— pre-poured night before</span></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>2 min stretch</strong> <span style="color:var(--text-light);font-size:13px;">— in bed counts</span></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Look at top 3</strong> <span style="color:var(--text-light);font-size:13px;">— set intention before chaos</span></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Protein breakfast</strong> <span style="color:var(--text-light);font-size:13px;">— stable blood sugar</span></span></div>
+  </div>
+</div>
+
+<h3 class="sub-title">🌙 Evening (Wind Down)</h3>
+<div class="day-section">
+  <div class="day-time">⏰ 9:00 — 11:00</div>
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Brain dump</strong> <span style="color:var(--text-light);font-size:13px;">— so brain stops looping</span></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Tomorrow's top 3</strong> <span style="color:var(--text-light);font-size:13px;">— write them now</span></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Phone in another room</strong> <span style="color:var(--text-light);font-size:13px;">— or it WILL win</span></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Pre-pour water + meds out</strong></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Lights dim by 10pm</strong></span></div>
+  </div>
+</div>
+
+<h3 class="sub-title">🆘 Hard Day Mode (When you can barely)</h3>
+<div class="callout red">
+  <div class="callout-icon">🫂</div>
+  <div class="callout-text">Some days, the regular routine is too much. That's not failure — that's data. Switch to this minimum version. <strong>The bar is low on purpose. Survival counts.</strong></div>
+</div>
+<div class="day-section" style="background:var(--red-bg);">
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox checked"></span><span><strong>Take meds</strong></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Drink water</strong></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Eat something. Anything.</strong></span></div>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="checkbox"></span><span><strong>Move 5 minutes</strong></span></div>
+    <div style="font-size:13px;color:var(--text-light);margin-top:6px;font-style:italic;">That's it. That's the list. You did it = you win.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">📊 Habit Tracker</h2>
+<p class="page-subtitle">Building habits with ADHD = visual streaks + dopamine rewards.</p>
+<div class="columns cols-4">
+  <div class="stat-card pink"><div class="stat-label">🔥 LONGEST STREAK</div><div class="stat-value">23 days</div><div class="stat-detail">Meds taken</div></div>
+  <div class="stat-card green"><div class="stat-label">✅ THIS WEEK</div><div class="stat-value">78%</div><div class="stat-detail">36 of 46</div></div>
+  <div class="stat-card purple"><div class="stat-label">⭐ POINTS EARNED</div><div class="stat-value">142</div><div class="stat-detail">8 till next reward</div></div>
+  <div class="stat-card orange"><div class="stat-label">🎁 NEXT REWARD</div><div class="stat-value">Spa night</div><div class="stat-detail">at 150 pts</div></div>
+</div>
+
+<h3 class="sub-title">This Week</h3>
+<div class="habit-grid">
+  <div class="day-header"></div>
+  <div class="day-header">M</div><div class="day-header">T</div><div class="day-header">W</div>
+  <div class="day-header">T</div><div class="day-header">F</div><div class="day-header">S</div><div class="day-header">S</div>
+
+  <div class="habit-name">💊 Meds before 9am</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell done">✓</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell">·</div>
+
+  <div class="habit-name">💧 8 glasses water</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell miss">—</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell miss">—</div><div class="habit-cell">·</div>
+
+  <div class="habit-name">🚶 Move 30+ min</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell miss">—</div><div class="habit-cell done">✓</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell">·</div>
+
+  <div class="habit-name">📵 No phone in bed</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell miss">—</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell miss">—</div><div class="habit-cell done">✓</div><div class="habit-cell">·</div>
+
+  <div class="habit-name">📖 Read 10 min</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell done">✓</div>
+  <div class="habit-cell miss">—</div><div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell">·</div>
+
+  <div class="habit-name">🧘 5-min stretch</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell done">✓</div>
+  <div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell done">✓</div><div class="habit-cell">·</div>
+</div>
+<div class="callout green">
+  <div class="callout-icon">🎉</div>
+  <div class="callout-text"><strong>Missing days are fine.</strong> What kills habits is missing twice in a row. Aim for "never two." The grid resets every Monday — fresh start, no guilt carried over.</div>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">🎯 Goals (ADHD-Friendly)</h2>
+<p class="page-subtitle">Quarter-by-quarter, not year-by-year. ADHD brains see 3 months. 12 is fiction.</p>
+<div class="columns cols-2">
+  <div class="stat-card purple">
+    <div class="stat-label">🎯 Q2 GOAL #1</div>
+    <div style="font-size:18px;font-weight:700;margin:8px 0 6px;">Launch the Etsy shop</div>
+    <div class="progress" style="margin:6px 0;"><div class="progress-fill purple" style="width:65%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-light);"><span>13 of 20 milestones</span><span><strong>65%</strong></span></div>
+  </div>
+  <div class="stat-card pink">
+    <div class="stat-label">🎯 Q2 GOAL #2</div>
+    <div style="font-size:18px;font-weight:700;margin:8px 0 6px;">Run a 5K without stopping</div>
+    <div class="progress" style="margin:6px 0;"><div class="progress-fill pink" style="width:42%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-light);"><span>Week 5 of 12</span><span><strong>42%</strong></span></div>
+  </div>
+</div>
+<div class="columns cols-2" style="margin-top:8px;">
+  <div class="stat-card blue">
+    <div class="stat-label">🎯 Q2 GOAL #3</div>
+    <div style="font-size:18px;font-weight:700;margin:8px 0 6px;">Read 4 books</div>
+    <div class="progress" style="margin:6px 0;"><div class="progress-fill blue" style="width:50%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-light);"><span>2 of 4 done</span><span><strong>50%</strong></span></div>
+  </div>
+  <div class="stat-card orange">
+    <div class="stat-label">🎯 Q2 GOAL #4</div>
+    <div style="font-size:18px;font-weight:700;margin:8px 0 6px;">Save $2,000 emergency fund</div>
+    <div class="progress" style="margin:6px 0;"><div class="progress-fill orange" style="width:78%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-light);"><span>$1,560 / $2,000</span><span><strong>78%</strong></span></div>
+  </div>
+</div>
+<div class="callout yellow" style="margin-top:14px;">
+  <div class="callout-icon">⭐</div>
+  <div class="callout-text"><strong>The 4-goals rule:</strong> Max 4 goals per quarter. One body goal, one mind goal, one money goal, one joy goal. More than 4 = your brain picks zero.</div>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">💪 Body Care Tracker</h2>
+<p class="page-subtitle">Your meds, sleep, water, and movement. The basics that everything else depends on.</p>
+<div class="columns cols-4">
+  <div class="stat-card blue">
+    <div class="stat-label">💊 MEDS THIS WEEK</div><div class="stat-value">6/7</div>
+    <div class="progress" style="margin-top:8px;"><div class="progress-fill blue" style="width:86%"></div></div>
+  </div>
+  <div class="stat-card purple"><div class="stat-label">😴 AVG SLEEP</div><div class="stat-value">7h 12m</div><div class="stat-detail">+22min vs last wk</div></div>
+  <div class="stat-card green">
+    <div class="stat-label">💧 WATER TODAY</div><div class="stat-value">5/8</div>
+    <div class="progress" style="margin-top:8px;"><div class="progress-fill" style="width:62%"></div></div>
+  </div>
+  <div class="stat-card orange"><div class="stat-label">🏃 MOVEMENT</div><div class="stat-value">4 days</div><div class="stat-detail">this week</div></div>
+</div>
+
+<h3 class="sub-title">💊 Medication Log</h3>
+<div class="database">
+  <table>
+    <thead><tr><th>Date</th><th>Time</th><th>Med</th><th>Dose</th><th>Mood after</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Today</td><td>8:14 AM</td><td><strong>Adderall XR</strong></td><td><span class="tag blue">20mg</span></td><td>😊 Focused</td><td style="color:var(--text-light);font-size:13px;">Took with eggs</td></tr>
+      <tr><td>Yesterday</td><td>8:30 AM</td><td><strong>Adderall XR</strong></td><td><span class="tag blue">20mg</span></td><td>😐 Foggy</td><td style="color:var(--text-light);font-size:13px;">Skipped breakfast — bad idea</td></tr>
+      <tr><td>2 days ago</td><td>9:45 AM</td><td><strong>Adderall XR</strong></td><td><span class="tag blue">20mg</span></td><td>😴 Tired</td><td style="color:var(--text-light);font-size:13px;">Late dose, late crash</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">🔥 Hyperfocus Hub</h2>
+<p class="page-subtitle">Capture current obsessions. Use the energy. Park what's not for now.</p>
+<div class="callout orange">
+  <div class="callout-icon">⚡</div>
+  <div class="callout-text">Hyperfocus is a <strong>superpower if directed</strong>, a trap if random. Track what you're obsessed with right now and channel it. The interest will fade — capture progress while it's hot.</div>
+</div>
+<div class="gallery">
+  <div class="gallery-card"><div class="gallery-cover purple">🎨</div><div class="gallery-info"><div class="gallery-title">Watercolor painting</div><div class="gallery-meta">Active · 12 sessions</div><div style="margin-top:8px;"><span class="tag purple">🔥 Currently</span></div></div></div>
+  <div class="gallery-card"><div class="gallery-cover blue">🐍</div><div class="gallery-info"><div class="gallery-title">Learn Python</div><div class="gallery-meta">Active · 8 sessions</div><div style="margin-top:8px;"><span class="tag blue">🔥 Currently</span></div></div></div>
+  <div class="gallery-card"><div class="gallery-cover green">🌱</div><div class="gallery-info"><div class="gallery-title">Houseplant care</div><div class="gallery-meta">Paused · 23 sessions</div><div style="margin-top:8px;"><span class="tag gray">😴 Cooled off</span></div></div></div>
+  <div class="gallery-card"><div class="gallery-cover orange">🍞</div><div class="gallery-info"><div class="gallery-title">Sourdough baking</div><div class="gallery-meta">Done · 14 sessions</div><div style="margin-top:8px;"><span class="tag green">✅ Mastered</span></div></div></div>
+  <div class="gallery-card"><div class="gallery-cover pink">🎸</div><div class="gallery-info"><div class="gallery-title">Guitar (again 😅)</div><div class="gallery-meta">Paused · 5 sessions</div><div style="margin-top:8px;"><span class="tag yellow">⏸ Maybe later</span></div></div></div>
+  <div class="gallery-card"><div class="gallery-cover yellow">📷</div><div class="gallery-info"><div class="gallery-title">Film photography</div><div class="gallery-meta">New · 1 session</div><div style="margin-top:8px;"><span class="tag pink">✨ Just sparked</span></div></div></div>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">🌱 Wins Log & Self-Compassion</h2>
+<p class="page-subtitle">Your brain remembers failures 5x more than wins. We're rebalancing the scale.</p>
+<div class="callout pink">
+  <div class="callout-icon">💜</div>
+  <div class="callout-text"><strong>Tiny wins count.</strong> Made the bed = win. Replied to one email = win. Got out of bed on a hard day = HUGE win. ADHD brains need explicit evidence of progress.</div>
+</div>
+<div class="database">
+  <table>
+    <thead><tr><th>Date</th><th>Win</th><th>Size</th><th>How I felt</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--text-light);font-size:13px;">Today</td><td><strong>Sent the scary email I'd been avoiding for 5 days 😮‍💨</strong></td><td><span class="tag pink">💎 Huge</span></td><td>Relieved. Brain was dramatic about it.</td></tr>
+      <tr><td style="color:var(--text-light);font-size:13px;">Today</td><td>Made my bed</td><td><span class="tag green">🌱 Tiny</span></td><td>Small dopamine hit, sets tone</td></tr>
+      <tr><td style="color:var(--text-light);font-size:13px;">Yesterday</td><td>Worked out even though I didn't want to</td><td><span class="tag yellow">⭐ Medium</span></td><td>Always glad I did</td></tr>
+      <tr><td style="color:var(--text-light);font-size:13px;">Yesterday</td><td>Asked for help instead of suffering silently</td><td><span class="tag pink">💎 Huge</span></td><td>Hard. Worth it.</td></tr>
+      <tr><td style="color:var(--text-light);font-size:13px;">2 days ago</td><td>Finished a book</td><td><span class="tag yellow">⭐ Medium</span></td><td>Proud — usually I abandon them</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="sub-title">💌 Notes from Past Me</h3>
+<div class="quote">"Hey — remember when you couldn't even open your email last month? You did 3 hard things this week. That's not nothing. That's huge for your brain. I'm proud of you. 💜"
+<div style="font-size:12px;color:var(--text-light);margin-top:8px;font-style:normal;font-weight:400;">— Past You, March 14</div>
+</div>
+
+<hr class="divider">
+
+<h2 class="section-title">🚨 When Things Get Hard</h2>
+<div class="crisis-box">
+  <div style="display:flex;gap:14px;align-items:flex-start;">
+    <div style="font-size:32px;">🫂</div>
+    <div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:6px;">You're allowed to fall apart sometimes.</div>
+      <div style="font-size:14px;color:var(--text);line-height:1.6;">ADHD comes with executive dysfunction, RSD, time blindness, and burnout cycles. These tools are pre-loaded so you don't have to think when you can't.</div>
+    </div>
+  </div>
+</div>
+
+<h3 class="sub-title">When you can't start (Task Paralysis)</h3>
+<div class="columns cols-2">
+  <div class="stat-card blue"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">⏱ 2-Minute Rule</div><div style="font-size:13px;line-height:1.6;">Set a timer for 2 minutes. Do <strong>any</strong> part of the task. Allow yourself to stop after. Usually the resistance is starting, not doing.</div></div>
+  <div class="stat-card purple"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">👯 Body Doubling</div><div style="font-size:13px;line-height:1.6;">Hop on a video call with someone (or a YouTube body double). Just having another human in the room tricks the brain into starting.</div></div>
+  <div class="stat-card green"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">🎵 Frequency Hack</div><div style="font-size:13px;line-height:1.6;">Brown noise + 60-min focus playlist + the SAME drink every time you work. Your brain learns the trigger.</div></div>
+  <div class="stat-card orange"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">🍰 Slice it tiny</div><div style="font-size:13px;line-height:1.6;">"Write the report" → "Open the doc" → "Type the title" → "Write one sentence." Each step is a win.</div></div>
+</div>
+
+<h3 class="sub-title">When emotions are LOUD (RSD)</h3>
+<div class="callout purple">
+  <div class="callout-icon">🌊</div>
+  <div class="callout-text">Rejection Sensitive Dysphoria can make a small comment feel catastrophic. Your feelings are real, the catastrophe usually isn't. <strong>Pause 90 seconds before reacting.</strong> The wave passes.</div>
+</div>
+<ul style="margin-top:8px;font-size:14px;line-height:1.7;">
+  <li>Name what you're feeling out loud: <em>"I feel rejected and unimportant right now."</em></li>
+  <li>Cold water on wrists/face — resets nervous system</li>
+  <li>Don't send the text. Save it as draft. Re-read in 1 hour.</li>
+  <li>Walk for 10 minutes before responding to anything</li>
+  <li>Text a safe person: <span class="tag pink">"Reality check please"</span></li>
+</ul>
+
+<h3 class="sub-title">📞 Emergency Contacts</h3>
+<div class="database">
+  <table>
+    <tbody>
+      <tr><td><strong>👩‍⚕️ Therapist</strong></td><td style="color:var(--text-light);">[Your therapist]</td><td>[Phone]</td></tr>
+      <tr><td><strong>💊 Psychiatrist</strong></td><td style="color:var(--text-light);">[Your psychiatrist]</td><td>[Phone]</td></tr>
+      <tr><td><strong>🫂 Safe person #1</strong></td><td style="color:var(--text-light);">[Best friend]</td><td>[Phone]</td></tr>
+      <tr><td><strong>🫂 Safe person #2</strong></td><td style="color:var(--text-light);">[Family]</td><td>[Phone]</td></tr>
+      <tr><td><strong>📞 Crisis line</strong></td><td style="color:var(--text-light);">988 Suicide & Crisis Lifeline (US)</td><td>988</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<div class="hero">
+  <div style="text-align:center;">
+    <div style="font-size:36px;margin-bottom:8px;">💜</div>
+    <div style="font-size:20px;font-weight:700;margin-bottom:8px;">You're doing better than you think.</div>
+    <div style="font-size:14px;color:var(--text-light);max-width:480px;margin:0 auto;line-height:1.6;">This template won't fix your ADHD — nothing will. But it gives your beautiful brain a place to land, a rhythm to return to, and proof that you're growing. One small win at a time.</div>
+    <div style="margin-top:16px;"><span class="tag pink">Made with 💜 for ADHD brains</span></div>
+  </div>
+</div>
+
+</div>
+
+<div class="watermark">📄 ADHD Ultimate Life OS — Preview</div>
+
+</body>
+</html>
